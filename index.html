@@ -300,7 +300,7 @@ const TUT=[
  "ここは、人間の想像力から生まれた精霊――ボンたちの島。あなたは、島の管理人さん！",
  "ボンをタップして、ごはん・プレゼント・おしゃべり・あそぶ…いろいろしてあげてね。",
  "ごはんやプレゼントは、すきなものだと よろこぶよ。なにがすきかは、なかよしになるとわかるよ。",
- "時間は、じどうで進むよ。いそがしいときは『おまかせお世話』も使えるけど、手でお世話すると、もっとなかよしになれるんだ。",
+ "時間は、じどうで進むよ。ボンたちは、じぶんたちでお世話をしあって暮らしているよ。お世話の続きは、博物館の「ボンのおへや」でね。",
  "ボンは、さみしいと島を出ていっちゃうこともあるの。出ていく前には、サインを出すから、見のがさないでね。",
  "画面の下の『ボンボンブック』には、にっき・てがみ・じっせき・ずかん・アルバムがあるよ。",
  "それじゃあ、あとはおまかせ！ わからなくなったら、ブックの『ガイド』で、また会えるよ。"
@@ -1713,13 +1713,13 @@ document.getElementById("gskip").addEventListener("click",()=>{S.tut=TUT.length;
 function guideTip(){
  const tips=[];
  const hungry=S.rs.filter(r=>r.hunger<40),sad=S.rs.filter(r=>r.joy<40);
- if(hungry.length)tips.push(CAST[hungry[0].id].name+"がおなかをすかせているよ。ごはんをあげてみてね。");
+ if(hungry.length)tips.push(CAST[hungry[0].id].name+"がおなかをすかせているよ。ボンたちが、ごはんにしてくれるかな。");
  if(sad.length)tips.push(CAST[sad[0].id].name+"が元気ないみたい。おしゃべりや、ほめてあげるのがいいかも。");
  const w=Object.keys(S.warn||{});
  if(w.length)tips.push(CAST[w[0]].name+"が、島を出ていきそうなそぶりを見せてるよ。声をかけてあげて。");
  if(S.goal&&!S.goal.done)tips.push("きょうの目標は「"+S.goal.t+"」だよ。");
  tips.push("なかよし度の上限は、日がたつにつれて広がっていくよ。いまの上限は"+bondCap()+"だよ。");
- tips.push("おまかせお世話は、ボンごとに得意・苦手があるの。おこボンは声かけが苦手で、もぐボンはごはん係が得意なんだ。");
+ tips.push("ボンたちのお世話は、ボンごとに得意・苦手があるの。おこボンは声かけが苦手で、もぐボンはごはん係が得意なんだ。");
  tips.push("「ほめる」は、にじボンにとくに効くよ。ほめてもらえないと、すねちゃうみたい。");
  tips.push("ひょえボンは、管理人さんがそばにいると、少し勇気が出るんだって。");
  tips.push("夜は、ひょえボンが一人だと、こわがっちゃうよ。");
@@ -2917,7 +2917,7 @@ const RAIN_BACK=[
  [50,[ // 他のゲーム・プレイヤー
   "ほかの島にも、ボンたちがおるらしいのである。色とりどりの、にぎやかな世界らしい","パズルの島では、ボンたちが石をそろえておるらしいのである。…我輩も呼んでほしいのである","ネコを守るボンの話も聞いたのである。我輩も、虹で守ってやりたいのである","そなたは、この画面の向こうから我輩たちを見ておるのだな。…よく見るがよいぞ！","そなたが閉じておるあいだも、我輩たちは暮らしておるのである。…たぶんな"]],
  [70,[ // ゲーム内の仕様の暗示
-  "なかよしの数字とやらが、ここにはあるらしいのである。…我輩のは、どれくらいである？","好きなものを渡されると、うれしさが大きく上がるのである。それが我輩たちの決まりである","一日に何度もお世話されると、さすがにお腹いっぱいになるのである。それも決まりである","日が進むと、島に新しい場所ができるのである。そなたも気づいたであろう？","時間の進み方は、そなたが決めておるのだな。早送りは、少し目が回るのである"]]
+  "なかよしの数字とやらが、ここにはあるらしいのである。…我輩のは、どれくらいである？","好きなものが叶うと、うれしさが大きく上がるのである。それが我輩たちの決まりである","おなかがいっぱいなのに食べ続けると、さすがに苦しくなるのである。それも決まりである","日が進むと、島に新しい場所ができるのである。そなたも気づいたであろう？","時間の進み方は、そなたが決めておるのだな。早送りは、少し目が回るのである"]]
 ];
 function rainBackPool(){
  const ra=R("rain");if(!ra)return [];
@@ -3095,7 +3095,7 @@ EVT.push({ok:()=>S.rs.length>=3&&(S.day-(S._fesDay||-99)>=12),run:()=>askBox("�
  {l:"🎆 そっと花火を見る",f:()=>{allJoy(8,4);log("🎆 並んで見た花火は、きれいだった。");album("🎆","みんなで並んで花火を見た。")}}])});
 /* wish (おねだり) */
 EVT.push({ok:()=>S.rs.length>0,run:()=>{
- const r=pick(S.rs),n=CAST[r.id].name,w=pick([["おやつ","hunger"],["いっしょに遊ぶ","joy"],["なでなで","bond"]]);
+ const r=pick(S.rs),n=CAST[r.id].name,w=pick([["おやつ","hunger"],["いっしょに遊ぶ","joy"]]);
  talkTo(r,"ねえ、"+callOf(r.id)+"…"+w[0]+"、してほしいな",4500);
  askBox("🥺 "+n+"が"+w[0]+"をおねだりしてきた。",[
   {l:"いいよ！",f:()=>{r[w[1]]=clamp(r[w[1]]+(w[1]==="bond"?6:25));r.joy=clamp(r.joy+14);r.bond=clamp(r.bond+3);setX(r,"happy",5000);talkTo(r,"やったぁ！",3500);log("🥺 "+n+"のおねだりを聞いてあげた。")}},
@@ -3346,7 +3346,7 @@ TUT.splice(0,TUT.length,
  "ここは、人間の想像力から生まれた精霊――ボンたちの島である。おぬしは、島の管理人である！",
  "ボンをタップして、ごはん・プレゼント・おしゃべり・あそぶ…いろいろしてやるがよい！",
  "ごはんやプレゼントは、すきなものだと よろこぶのである。なにがすきかは、なかよしになるとわかるのである。",
- "時間は、じどうで進むのである。いそがしいときは『おまかせお世話』も使えるが、手でお世話するほうが、もっとなかよしになれるぞ！",
+ "時間は、じどうで進むのである。ボンたちは、おたがいに世話をやきあって暮らしておるのである。お世話の続きは、博物館の「ボンのおへや」でするがよいぞ！",
  "ボンは、さみしいと島を出ていってしまうこともあるのである。出ていく前にサインを出すから、見のがすでないぞ！",
  "画面の下の『ボンボンブック』には、にっき・てがみ・じっせき・ずかん・アルバムなどがあるのである。",
  "それでは、あとはおまかせである！ わからなくなったら、ブックの『ガイド』で、我輩にまた会えるぞ。",
@@ -3400,6 +3400,7 @@ if(S&&S.careMode&&!CMODES.some(c=>c[0]===S.careMode))S.careMode=null;
    save();sfx("tap");paintClock()})}}
 {const o=renderTitleBtns;renderTitleBtns=function(step){
  if(step==="care"){
+  S.careMode="mid";S.autoCare=true;save();enterGame();return;
   const b=document.getElementById("tbtns");
   b.innerHTML='<p class="t-q">にじボン「基本はおまかせが良いのである。おまかせ中でも、ボンたちを導く選択肢はお主に決めてもらう。全部おまかせでも良いがな」<small>あとでボタンからも変えられるよ</small></p>'
    +'<button class="go big alt" type="button" data-cm="all">ぜんぶおせわ</button>'
@@ -5444,8 +5445,8 @@ const RAIN_DEV=[
  /* v90: 見守り化・BON CREATIONS・日常 */
  "この島は、見守る島になったのである。ごはんもあそびも、ボンたちが自分でやるぞ。……我輩の出番が減ったわけではない！ 演説は続くのである！",
  "ボンたちが、ときどき『おねがい』をしてくるのである。選んで答えてやるがよい。我輩の返事は、いつでも『うむ！』であるがな。",
- "なでなでをすると、ボンの立ち絵が大きくなるのである。指でスライドするだけでよい。……我輩をなでるときは、三回まわってからにせよ。",
- "おこボンは、仲良くなるまでなでさせてくれぬのである。最初は『さわらないで！』と叱られるぞ。……我輩は最初から撫で放題であるがな！",
+ "ボンたちをなでたり、だっこしたりするのは、博物館の『ボンのおへや』でするのである。……我輩をなでるときは、三回まわってからにせよ。",
+ "おこボンは、仲良くなるまで、なでさせてくれぬこともあるのである。……我輩は最初から撫で放題であるがな！",
  "仲良しになったおこボンをなでると、立ち絵が変わるのである。『ば、ばかっ』の顔である。見られるものなら、見てみるがよい。",
  "島を空けても大丈夫である。戻ると『おかえりなさい』と、留守中のできごとを教えてやるぞ。ボンたちは、ずっと待っておるのである。",
  "夜には、にっきがたまるのである。ボンごとのひとことも書いてある。……我輩の分は、だいたい長いのである。",
@@ -5697,7 +5698,7 @@ const PATIMG={"oko": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYA
  try{for(let i=ACH.length-1;i>=0;i--)if(/コイン/.test(ACH[i].d||""))ACH.splice(i,1)}catch(e){}
  try{const _oq=openQuick;openQuick=function(r){if(S&&S.careMode==="all")return _oq.apply(this,arguments);selId=r.id;render()}}catch(e){}
  try{const _nr=newRequest;newRequest=function(){if(S&&S.careMode==="all")return _nr.apply(this,arguments)}}catch(e){}
- setInterval(()=>{try{if(S&&!titleOpen){if(!S.careMode)S.careMode="mid";S.autoCare=S.careMode!=="all";if(!S.auto)S.auto=true;document.body.classList.toggle("cm-all",S.careMode==="all");if(S.careMode==="all"&&(S.coin||0)<60)S.coin=60}}catch(e){}},1000);
+ setInterval(()=>{try{if(S&&!titleOpen){S.careMode="mid";S.autoCare=true;if(!S.auto)S.auto=true;document.body.classList.remove("cm-all")}}catch(e){}},1000);
  
  const ab=document.getElementById("auto");if(ab)ab.style.display="none";
 
@@ -5856,7 +5857,7 @@ const PATIMG={"oko": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYA
   "ここは、人間の想像力から生まれた精霊――ボンたちの島である。そなたは、この島の管理人ではないか！",
   "この島は、ボンたちを『見守る』島である。食事も遊びも、ボンたちが自ら営む。そなたは、ゆるりと眺めておればよい。",
   "ときおり、ボンが吹き出しで『おねがい』を持ちかけてくる。画面の下に選択肢が出るゆえ、返事を選んでやるがよい。",
-  "ボンを選んで『なでなで』を押せば、立ち絵が大きく映る。指をすべらせて、撫でてやるがよい。",
+  "ボンとふれあいたい時は、博物館の『ボンのおへや』へ行くがよい。なでるのも、だっこするのも、そこでできるのである。",
   "ボンは、さみしさが募れば島を去ることもある。出ていく前には必ず兆しが見える。見逃してはならぬぞ。",
   "画面の下の『ボンボンブック』には、にっき・てがみ・じっせき・ずかん・アルバムが収められておる。",
   "さて、あとは任せたぞ！ 迷ったなら、ブックの『ガイド』を開くがよい。我輩は、いつでもそこにおる！")}catch(e){}
@@ -5865,18 +5866,18 @@ const PATIMG={"oko": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYA
   const tips=[];
   const hungry=S.rs.filter(r=>r.hunger<40),sad=S.rs.filter(r=>r.joy<40);
   if(hungry.length)tips.push(CAST[hungry[0].id].name+"が腹を空かせておるようだ。ほかのボンが、そのうち気づくであろう。");
-  if(sad.length)tips.push(CAST[sad[0].id].name+"の元気がないようである。『なでなで』をしてやるがよい。");
+  if(sad.length)tips.push(CAST[sad[0].id].name+"の元気がないようである。そっと見守ってやるがよい。おへやでふれあうのもよいぞ。");
   const w=Object.keys(S.warn||{});
-  if(w.length)tips.push(CAST[w[0]].name+"が、島を出ていきそうな素振りを見せておる。『なでなで』や、『おねがい』への返事で、元気づけてやるがよい。");
+  if(w.length)tips.push(CAST[w[0]].name+"が、島を出ていきそうな素振りを見せておる。『おねがい』への返事で、元気づけてやるがよい。");
   tips.push("画面の下に出る『おねがい』には、きちんと返事をしてやるがよい。なかよし度が上がるのである。");
-  tips.push("ボンを選んで『なでなで』を押せば、立ち絵がアップで映るぞ。");
+  tips.push("ふれあいたい時は、博物館の『ボンのおへや』へ行くがよいぞ。");
   tips.push("なかよし度の上限は、日が経つにつれて広がっていくのである。いまの上限は"+bondCap()+"だ。");
   tips.push("ひょえボンは、管理人がそばにおると、少し勇気が出るらしい。");
   tips.push("夜は、ひょえボンがひとりだと、怖がってしまうのである。");
   tips.push("しばらく島を空けても案ずるな。戻れば、留守のあいだの出来事を、我輩が語って聞かせよう。");
   return pick(tips)}}catch(e){}
  {const o=guideHtml;guideHtml=function(){
-  return o.apply(this,arguments)+'<div class="soon" style="margin-top:10px;border-style:solid;font-size:13px;line-height:1.7"><b>🌴 見守りモードの心得</b><br>・ボンたちは、食事も遊びも自ら営むのである<br>・ボンからの『おねがい』には、返事をしてやるがよい<br>・ボンを選んで『なでなで』を押し、立ち絵をすべらせて撫でるのである<br>・夜には、その日の出来事が『にっき』に綴られるぞ</div>'}}
+  return o.apply(this,arguments)+'<div class="soon" style="margin-top:10px;border-style:solid;font-size:13px;line-height:1.7"><b>🌴 見守りモードの心得</b><br>・ボンたちは、食事も遊びも自ら営むのである<br>・ボンからの『おねがい』には、返事をしてやるがよい<br>・ふれあいたい時は、<a href="https://bon-creations.github.io/museum/oheya.html" target="_blank" rel="noopener">博物館の『ボンのおへや』</a>へ行くがよいぞ<br>・夜には、その日の出来事が『にっき』に綴られるぞ</div>'}}
 
  /* --- 実績を見守り向けに --- */
  try{
@@ -6401,6 +6402,15 @@ try{
  window.__NEWB=window.__NEWB||{};window.__NEWB.tere=1;window.__NEWB.rain=1;
  const gi=document.getElementById("gimg");if(gi)gi.src=IMG.rain;
 }catch(e){}
+
+/* ================= v100: おせわ機能をなくす（博物館の「ボンのおへや」に移行） ================= */
+{const st=document.createElement("style");st.textContent="#care{display:none!important}";document.head.appendChild(st)}
+try{S&&(S.careMode="mid",S.autoCare=true)}catch(e){}
+
+/* ================= v101: なでなで機能をなくす（博物館の「ボンのおへや」に移行） ================= */
+{const st=document.createElement("style");st.textContent=".patbtn,#card .patbtn{display:none!important}";document.head.appendChild(st)}
+try{openPat=function(){}}catch(e){}
+try{for(let i=ACH.length-1;i>=0;i--)if(ACH[i].id==="w4"||ACH[i].id==="w5")ACH.splice(i,1)}catch(e){}
 openTitle("main");
 setInterval(wander,4500);
 setInterval(()=>tick(),500);
